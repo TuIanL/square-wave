@@ -16,6 +16,11 @@ target_compile_features(square_wave_common INTERFACE cxx_std_17)
 
 if(SQUARE_WAVE_BUILD_GAME)
     include(FetchContent)
+    if(POLICY CMP0135)
+        cmake_policy(SET CMP0135 NEW)
+    endif()
+    # raylib 5.5 still declares compatibility with older CMake policy versions.
+    set(CMAKE_POLICY_VERSION_MINIMUM 3.10)
     set(BUILD_EXAMPLES OFF CACHE BOOL "Build raylib examples")
     set(BUILD_GAMES OFF CACHE BOOL "Build raylib games")
     FetchContent_Declare(raylib
