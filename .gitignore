@@ -1,0 +1,13 @@
+.DS_Store
+/build/
+/build-*/
+/out/
+CMakeUserPresets.json
+/.idea/
+/.vs/
+
+# 本地课程参考图
+/178a6da5cd7abcf3da182b19b68d49b8.jpg
+/626c75d886b5f6ff63bcc887f558d252.jpg
+/787757f2fc826a0f010c5b8d05e3e1b8.jpg
+/857f919d38a0f8afebc40dc7d52e0dbf.jpg
