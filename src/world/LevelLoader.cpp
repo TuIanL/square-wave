@@ -93,7 +93,7 @@ Level LevelLoader::parse(const std::string& text) const {
         fail("碎片 F 必须恰好 " + std::to_string(Config::requiredFragments) + " 个");
     if (layout.exits.empty()) fail("至少需要一个出口 D");
     if (!layout.wardens.empty() && layout.patrolPoints.size() < 2) fail("有守卫时至少需要 2 个巡逻点");
-    if (layout.name.empty()) layout.name = "Untitled";
+    if (layout.name.empty()) layout.name = "未命名关卡";
 
     return Level(std::move(cells), std::move(layout));
 }

@@ -1,7 +1,7 @@
 #include "core/MenuScene.h"
 
+#include "core/CharacterScene.h"
 #include "core/Game.h"
-#include "core/GameScene.h"
 #include "core/Renderer.h"
 #include "core/SaveData.h"
 #include "world/LevelLoader.h"
@@ -18,7 +18,7 @@ MenuScene::MenuScene(Game& game, int selected) : Scene(game), selected_(selected
         try {
             names_.push_back(LevelLoader{}.load(game_.levelPath(i)).layout().name);
         } catch (const std::exception& e) {
-            names_.push_back("(missing)");
+            names_.push_back("（缺失）");
             error_ = e.what();
         }
     }
@@ -37,11 +37,7 @@ void MenuScene::update(float /*dt*/) {
         if (IsKeyPressed(KEY_ONE + i)) selected_ = i;
     }
     if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE) || IsKeyPressed(KEY_KP_ENTER)) {
-        try {
-            game_.changeScene(std::make_unique<GameScene>(game_, selected_));
-        } catch (const std::exception& e) {
-            error_ = e.what();
-        }
+        game_.changeScene(std::make_unique<CharacterScene>(game_, selected_, names_[static_cast<std::size_t>(selected_)]));
     }
 #ifndef PLATFORM_WEB
     if (IsKeyPressed(KEY_ESCAPE)) game_.quit();
@@ -57,10 +53,10 @@ void MenuScene::render() const {
     // 标题：带一点呼吸感的发光
     const float pulse = 0.75f + 0.25f * std::sin(t * 2.0f);
     BeginBlendMode(BLEND_ADDITIVE);
-    textCentered("SQUARE WAVE", cx + 2, 112, 64, withAlpha(kCyan, 0.35f * pulse));
+    textCentered("方波", cx + 2, 112, 64, withAlpha(kCyan, 0.35f * pulse));
     EndBlendMode();
-    textCentered("SQUARE WAVE", cx, 110, 64, kText);
-    textCentered("a radar stealth game in the dark", cx, 186, 20, kDim);
+    textCentered("方波", cx, 110, 64, kText);
+    textCentered("黑暗中的雷达潜行游戏", cx, 186, 20, kDim);
 
     const int listY = 250;
     for (int i = 0; i < Game::levelCount(); ++i) {
@@ -74,27 +70,25 @@ void MenuScene::render() const {
             DrawRectangleLinesEx(box, 1, withAlpha(kDim, 0.5f));
         }
         const std::string label = std::to_string(i + 1) + "   " + names_[static_cast<std::size_t>(i)];
-        DrawText(label.c_str(), static_cast<int>(box.x) + 18, y + 13, 20, selected ? kText : kDim);
+        drawText(label.c_str(), static_cast<int>(box.x) + 18, y + 13, 20, selected ? kText : kDim);
 
         const int best = game_.save().best(i);
-        std::string record = "no record";
-        if (best >= 0) record = std::string("best ") + rankFor(i, best) + "  (" + std::to_string(best) + ")";
+        std::string record = "暂无记录";
+        if (best >= 0) record = std::string("最佳 ") + rankFor(i, best) + "  （" + std::to_string(best) + "）";
         textRight(record.c_str(), static_cast<int>(box.x + box.width) - 18, y + 15, 16,
                   best >= 0 ? kGold : withAlpha(kDim, 0.7f));
     }
 
     const int helpY = 438;
-    textCentered("Recover 3 fragments in the dark, then reach the exit.", cx, helpY, 18, kText);
-    textCentered("Every scan lights the first wall each ray hits - and tells the hunters where you are.", cx,
-                 helpY + 26, 16, kDim);
-    textCentered("Walls shift every 15 turns. Wardens patrol and raise the alarm if they see you.", cx,
-                 helpY + 48, 16, kDim);
+    textCentered("在黑暗中收集 3 块碎片，然后抵达出口。", cx, helpY, 18, kText);
+    textCentered("每次扫描会照亮射线碰到的第一面墙，也会把你的位置暴露给猎手。", cx, helpY + 26, 16, kDim);
+    textCentered("墙体每 15 回合移动一次；守卫发现你后会拉响警报。", cx, helpY + 48, 16, kDim);
 
-    textCentered("UP/DOWN choose    ENTER start", cx, 548, 20, withAlpha(kCyan, 0.85f));
-    textCentered("in game:  WASD/ARROWS move   SPACE scan   Q wait   1-3 arm module   H help", cx, 582, 16,
+    textCentered("↑/↓ 选择关卡    回车 选择角色", cx, 548, 20, withAlpha(kCyan, 0.85f));
+    textCentered("游戏内：方向键/WASD 移动  空格 扫描  Q 等待  1-3 装备  H 帮助", cx, 582, 16,
                  kDim);
 #ifndef PLATFORM_WEB
-    textCentered("ESC quit", cx, 610, 16, withAlpha(kDim, 0.7f));
+    textCentered("Esc 退出", cx, 610, 16, withAlpha(kDim, 0.7f));
 #endif
     if (!error_.empty()) textCentered(error_.c_str(), cx, 626, 14, kRed);
 }

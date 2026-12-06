@@ -34,7 +34,7 @@ class DamageMod : public PulseMod {
 public:
     DamageMod();
     void onCast(PulseSpec& pulse) const override;
-    std::string name() const override { return "STUN"; }
+    std::string name() const override { return "眩晕"; }
     ItemKind kind() const override { return ItemKind::Damage; }
 };
 
@@ -42,7 +42,7 @@ class PierceMod : public PulseMod {
 public:
     PierceMod();
     void onCast(PulseSpec& pulse) const override;
-    std::string name() const override { return "PIERCE"; }
+    std::string name() const override { return "穿透"; }
     ItemKind kind() const override { return ItemKind::Pierce; }
 };
 
@@ -50,7 +50,7 @@ class SilentMod : public PulseMod {
 public:
     SilentMod();
     void onCast(PulseSpec& pulse) const override;
-    std::string name() const override { return "SILENT"; }
+    std::string name() const override { return "静默"; }
     ItemKind kind() const override { return ItemKind::Silent; }
 };
 

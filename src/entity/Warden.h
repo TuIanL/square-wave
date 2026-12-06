@@ -13,7 +13,7 @@ public:
     Warden(Vec2i position, std::vector<Vec2i> patrol);
 
     void update(const WorldView& world) override;
-    std::string kindName() const override { return "Warden"; }
+    std::string kindName() const override { return "守卫"; }
     MonsterState state() const override;
 
     bool raisedAlarm() const override { return alarm_; }

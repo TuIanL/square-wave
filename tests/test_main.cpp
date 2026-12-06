@@ -8,13 +8,13 @@ int main() {
             c.body();
         } catch (const std::exception& e) {
             ++test::failures();
-            std::cerr << "  EXCEPTION " << e.what() << "\n";
+            std::cerr << "  异常 " << e.what() << "\n";
         }
         const bool ok = test::failures() == before;
         if (!ok) ++failedCases;
-        std::cout << (ok ? "[ OK ] " : "[FAIL] ") << c.name << "\n";
+        std::cout << (ok ? "[通过] " : "[失败] ") << c.name << "\n";
     }
     std::cout << test::registry().size() - static_cast<std::size_t>(failedCases) << "/" << test::registry().size()
-              << " test cases passed\n";
+              << " 个测试用例通过\n";
     return failedCases == 0 ? 0 : 1;
 }

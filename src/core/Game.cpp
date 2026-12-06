@@ -39,8 +39,9 @@ WindowContext::WindowContext(int width, int height, const char* title) {
 WindowContext::~WindowContext() { CloseWindow(); }
 
 Game::Game()
-    : window_(gfx::kScreenWidth, gfx::kScreenHeight, "Square Wave"),
+    : window_(gfx::kScreenWidth, gfx::kScreenHeight, "方波"),
       assetDir_(findAssetDir()),
+      font_(assetDir_),
       save_(savePath()) {
     scene_ = std::make_unique<MenuScene>(*this);
 }

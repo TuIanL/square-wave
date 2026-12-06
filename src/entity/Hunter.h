@@ -4,6 +4,9 @@
 
 namespace square_wave {
 
+HunterMood hunterMoodAtTurn(int turn);
+int trapControlTurns(HunterMood mood);
+
 // 猎手：听到噪声后用 BFS 奔向最后已知位置；到达后在附近搜索几回合，再回到闲逛。
 class Hunter : public Entity {
 public:
@@ -11,8 +14,12 @@ public:
     ~Hunter() override;
 
     void update(const WorldView& world) override;
+    int startTurn(const WorldView& world, HunterMood mood);
+    void moveOneStep(const WorldView& world);
+    void revealFromTrap(int controlTurns);
+    bool visibleFromTrap() const { return trapRevealTurns_ > 0; }
     void onNoise(const NoiseEvent& noise) override;
-    std::string kindName() const override { return "Hunter"; }
+    std::string kindName() const override { return "猎手"; }
     MonsterState state() const override;
     void onCollideWithPlayer(Vec2i farCell) override; // 被弹到远处并忘掉目标
 
@@ -24,11 +31,12 @@ public:
     static int liveCount() { return liveCount_; }
 
 private:
-    void wander(const WorldView& world, Vec2i anchor, int maxDistance);
+    bool wander(const WorldView& world, Vec2i anchor, int maxDistance);
 
     MonsterState state_ = MonsterState::Idle;
     Vec2i target_;
     int searchTurns_ = 0;
+    int trapRevealTurns_ = 0;
 
     static inline int liveCount_ = 0;
 };

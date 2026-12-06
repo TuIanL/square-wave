@@ -23,7 +23,7 @@ const char* kOpenMap =
     "###########\n";
 } // namespace
 
-TEST_CASE("derived destructors run through base pointers") {
+TEST_CASE("通过基类指针能够调用派生类析构函数") {
     const int before = Hunter::liveCount();
     {
         std::vector<std::unique_ptr<Entity>> monsters;
@@ -34,7 +34,7 @@ TEST_CASE("derived destructors run through base pointers") {
     CHECK(Hunter::liveCount() == before); // 虚析构保证 ~Hunter() 被调用
 }
 
-TEST_CASE("hunter chases noise, searches, then goes idle") {
+TEST_CASE("猎手追逐噪声并搜索，随后恢复闲置") {
     const Level level = test::parseLevel(kOpenMap);
     test::FakeView view(level, {5, 3});
     Hunter hunter({1, 2});
@@ -47,7 +47,7 @@ TEST_CASE("hunter chases noise, searches, then goes idle") {
     CHECK(hunter.state() == MonsterState::Idle);
 }
 
-TEST_CASE("hunter ignores noise outside its radius") {
+TEST_CASE("猎手忽略范围外的噪声") {
     Hunter hunter({1, 1});
     hunter.onNoise({{9, 5}, Config::collisionNoiseRadius});
     CHECK(hunter.state() == MonsterState::Idle);
@@ -55,7 +55,26 @@ TEST_CASE("hunter ignores noise outside its radius") {
     CHECK(hunter.state() == MonsterState::Chase);
 }
 
-TEST_CASE("stun skips the next N actions") {
+TEST_CASE("猎手在平静时按概率移动，生气和暴怒时获得固定步数") {
+    class HighRollView : public test::FakeView {
+    public:
+        using FakeView::FakeView;
+        int randomInt(int, int hi) const override { return hi; }
+    };
+    const Level level = test::parseLevel(kOpenMap);
+    test::FakeView lowRoll(level, {5, 3});
+    HighRollView highRoll(level, {5, 3});
+    Hunter hunter({1, 2});
+    CHECK(hunter.startTurn(lowRoll, HunterMood::Calm) == 1);
+    CHECK(hunter.startTurn(highRoll, HunterMood::Calm) == 0);
+    CHECK(hunter.startTurn(highRoll, HunterMood::Angry) == 1);
+    CHECK(hunter.startTurn(highRoll, HunterMood::Furious) == 2);
+    hunter.stun(1);
+    CHECK(hunter.startTurn(highRoll, HunterMood::Furious) == 0);
+    CHECK(hunter.startTurn(highRoll, HunterMood::Furious) == 2);
+}
+
+TEST_CASE("眩晕会跳过接下来的若干次行动") {
     const Level level = test::parseLevel(kOpenMap);
     test::FakeView view(level, {5, 3});
     Hunter hunter({1, 2});
@@ -69,7 +88,7 @@ TEST_CASE("stun skips the next N actions") {
     CHECK((hunter.position() == Vec2i{2, 2}));
 }
 
-TEST_CASE("warden patrols every other turn and raises the alarm on sight") {
+TEST_CASE("守卫每隔一回合巡逻并在看见玩家时报警") {
     const Level level = test::parseLevel(kOpenMap);
     test::FakeView view(level, {9, 4}); // 玩家不在视线里
     Warden warden({2, 2}, {{2, 2}, {6, 2}});
@@ -86,7 +105,7 @@ TEST_CASE("warden patrols every other turn and raises the alarm on sight") {
     CHECK(warden.state() == MonsterState::Alert);
 }
 
-TEST_CASE("warden sight is blocked by walls") {
+TEST_CASE("守卫的视线会被墙阻挡") {
     const Level level = test::parseLevel(
         "###########\n"
         "#F.......F#\n"
@@ -98,7 +117,7 @@ TEST_CASE("warden sight is blocked by walls") {
     CHECK(view.canSeePlayer({7, 2}, Direction::Left, 3));
 }
 
-TEST_CASE("pathfinder handles unreachable targets") {
+TEST_CASE("寻路器能够处理不可到达的目标") {
     const Level level = test::parseLevel(
         "#########\n"
         "#P..#..F#\n"
@@ -111,7 +130,7 @@ TEST_CASE("pathfinder handles unreachable targets") {
     CHECK(Pathfinder::distance(view, {1, 1}, {3, 3}) == 4);
 }
 
-TEST_CASE("turn manager warns before shifting walls") {
+TEST_CASE("回合管理器会在墙体移动前预警") {
     TurnManager turns;
     for (int i = 0; i < 12; ++i) turns.advance();
     CHECK(!turns.shouldWarn());

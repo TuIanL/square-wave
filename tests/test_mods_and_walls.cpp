@@ -11,7 +11,7 @@
 
 using namespace square_wave;
 
-TEST_CASE("pulse mods rewrite the pulse polymorphically") {
+TEST_CASE("脉冲插件以多态方式修改脉冲参数") {
     std::vector<std::unique_ptr<PulseMod>> mods;
     mods.push_back(makeMod(ItemKind::Damage));
     mods.push_back(makeMod(ItemKind::Pierce));
@@ -21,11 +21,11 @@ TEST_CASE("pulse mods rewrite the pulse polymorphically") {
     CHECK(pulse.stunTurns == Config::stunTurns);
     CHECK(pulse.pierceCount == 1);
     CHECK(!pulse.noisy);
-    CHECK(mods[0]->name() == "STUN");
+    CHECK(mods[0]->name() == "眩晕");
     CHECK(mods[2]->kind() == ItemKind::Silent);
 }
 
-TEST_CASE("player inventory: capacity, arming and charges") {
+TEST_CASE("玩家物品栏的容量、装备状态与使用次数") {
     Player player({1, 1});
     CHECK(player.addMod(makeMod(ItemKind::Damage)));
     CHECK(player.addMod(makeMod(ItemKind::Pierce)));
@@ -51,7 +51,7 @@ TEST_CASE("player inventory: capacity, arming and charges") {
     CHECK(player.isDead());
 }
 
-TEST_CASE("wall shift keeps every goal reachable") {
+TEST_CASE("墙体移动后所有目标仍然可到达") {
     for (const char* name : {"levels/level1.txt", "levels/level2.txt", "levels/level3.txt"}) {
         Level level = LevelLoader{}.load(test::assetPath(name));
         const LevelLayout layout = level.layout();
@@ -70,7 +70,7 @@ TEST_CASE("wall shift keeps every goal reachable") {
     }
 }
 
-TEST_CASE("wall shift that would cut the map is rolled back completely") {
+TEST_CASE("会切断地图的墙体移动会被完全回滚") {
     // 唯一能移动的方向是往上，那样会堵死走廊，所以每次都必须撤销
     const std::string text =
         "#########\n"

@@ -11,14 +11,14 @@ namespace {
 bool has(const std::vector<Vec2i>& v, Vec2i p) { return std::find(v.begin(), v.end(), p) != v.end(); }
 } // namespace
 
-TEST_CASE("square pulse has 8R rays on the perimeter") {
+TEST_CASE("方形脉冲在边缘上有 8R 条射线") {
     for (int r = 1; r <= 7; ++r) CHECK(static_cast<int>(Raycaster::perimeterTargets({10, 10}, r).size()) == 8 * r);
     const auto line = Raycaster::line({0, 0}, {3, 0});
     CHECK(line.size() == 3);
     CHECK((line.back() == Vec2i{3, 0}));
 }
 
-TEST_CASE("rays stop at the first wall") {
+TEST_CASE("射线在第一面墙处停止") {
     // 玩家右边 2 格有一面墙，墙后面的格子不会被看到
     const Level level = test::parseLevel(
         "###########\n"
@@ -43,7 +43,7 @@ TEST_CASE("rays stop at the first wall") {
     CHECK(std::adjacent_find(walls.begin(), walls.end()) == walls.end());
 }
 
-TEST_CASE("pierce lets rays pass one wall") {
+TEST_CASE("穿透插件允许射线穿过一面墙") {
     const Level level = test::parseLevel(
         "###########\n"
         "#F.......F#\n"
@@ -60,7 +60,7 @@ TEST_CASE("pierce lets rays pass one wall") {
     CHECK(has(r.visitedCells, {9, 2}));  // 一直看到半径边缘
 }
 
-TEST_CASE("rays cannot squeeze through a diagonal gap") {
+TEST_CASE("射线不能挤过对角缝隙") {
     // 玩家被困在角落：右边和下边都是墙，斜下方的空地看不到
     const Level level = test::parseLevel(
         "#######\n"

@@ -9,7 +9,7 @@ if(MSVC)
     add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:/utf-8>")
 endif()
 
-option(SQUARE_WAVE_BUILD_GAME "Build the game window (needs raylib)" ON)
+option(SQUARE_WAVE_BUILD_GAME "构建游戏窗口（需要 raylib）" ON)
 
 # ---------- 游戏逻辑：纯 C++，不依赖 raylib，可单独测试 ----------
 add_library(square_wave_logic STATIC
@@ -50,6 +50,7 @@ if(SQUARE_WAVE_BUILD_GAME)
         src/core/Audio.cpp
         src/core/Renderer.cpp
         src/core/MenuScene.cpp
+        src/core/CharacterScene.cpp
         src/core/GameScene.cpp
         src/core/ResultScene.cpp
         src/core/SaveData.cpp

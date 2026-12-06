@@ -8,7 +8,7 @@
 
 namespace square_wave {
 
-enum class ActionType { Move, Scan, Wait, ToggleMod };
+enum class ActionType { Move, Scan, Wait, ToggleMod, PlaceTrap };
 
 // 玩家一次输入。Move 用 direction，ToggleMod 用 slot。
 struct Action {
@@ -20,6 +20,17 @@ struct Action {
     static Action scan() { return {ActionType::Scan, Direction::Up, 0}; }
     static Action wait() { return {ActionType::Wait, Direction::Up, 0}; }
     static Action toggleMod(std::size_t s) { return {ActionType::ToggleMod, Direction::Up, s}; }
+    static Action placeTrap() { return {ActionType::PlaceTrap}; }
+};
+
+enum class CharacterKind { Survivor, DemonHunter };
+enum class HunterMood { Calm, Angry, Furious };
+
+struct CharacterProgress {
+    CharacterKind kind = CharacterKind::Survivor;
+    bool rescueUsed = false;
+    int soloTurns = 0;
+    int traps = 0;
 };
 
 // 一次扫描的参数。PulseMod 插件在发射前改写它。

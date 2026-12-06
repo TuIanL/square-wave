@@ -1,5 +1,6 @@
 #pragma once
 
+#include "common/Types.h"
 #include "core/Scene.h"
 
 #include <string>
@@ -15,6 +16,8 @@ public:
         int turns = 0;
         int scans = 0;
         int hp = 0;
+        CharacterProgress levelEntry;
+        CharacterProgress nextLevel;
     };
 
     ResultScene(Game& game, Stats stats);
