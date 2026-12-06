@@ -9,7 +9,7 @@
 
 using namespace square_wave;
 
-TEST_CASE("Vec2i operators and Grid access") {
+TEST_CASE("Vec2i 运算符与 Grid 访问") {
     Vec2i a{2, 3};
     a += Vec2i{1, -1};
     CHECK((a == Vec2i{3, 2}));
@@ -30,7 +30,7 @@ TEST_CASE("Vec2i operators and Grid access") {
     CHECK(!g.contains({0, -1}));
 }
 
-TEST_CASE("all shipped levels load and every goal is reachable") {
+TEST_CASE("所有发行关卡均可载入且每个目标都可到达") {
     for (const char* name : {"levels/level1.txt", "levels/level2.txt", "levels/level3.txt"}) {
         const Level level = LevelLoader{}.load(test::assetPath(name));
         const LevelLayout& layout = level.layout();
@@ -47,16 +47,16 @@ TEST_CASE("all shipped levels load and every goal is reachable") {
     }
 }
 
-TEST_CASE("loader parses symbols") {
+TEST_CASE("关卡载入器能够解析符号") {
     const Level level = test::parseLevel(
-        "; Tiny\n"
+        "; 微型\n"
         "#######\n"
         "#P=F.d#\n"
         "#F.W12#\n"
         "#F.D.s#\n"
         "#######\n");
     const LevelLayout& layout = level.layout();
-    CHECK(layout.name == "Tiny");
+    CHECK(layout.name == "微型");
     CHECK((layout.playerStart == Vec2i{1, 1}));
     CHECK(level.isWall({2, 1}));
     CHECK(level.cellAt({2, 1}).movable);
@@ -69,7 +69,7 @@ TEST_CASE("loader parses symbols") {
     CHECK(level.isWall({-1, 0})); // 界外当作墙
 }
 
-TEST_CASE("loader rejects invalid levels") {
+TEST_CASE("关卡载入器拒绝无效关卡") {
     LevelLoader loader;
     CHECK_THROWS(loader.parse(""));
     CHECK_THROWS(loader.parse("#####\n#PFF#\n#F.D#\n#####\n#")); // 行长不一致

@@ -12,7 +12,7 @@ namespace square_wave {
 
 class GameScene : public Scene {
 public:
-    GameScene(Game& game, int levelIndex);
+    GameScene(Game& game, int levelIndex, CharacterProgress progress);
 
     void update(float dt) override;
     void render() const override;
@@ -33,6 +33,7 @@ private:
     void drawHelp() const;
 
     int levelIndex_;
+    CharacterProgress levelEntry_;
     std::unique_ptr<World> world_;
 
     // 表现层的动画状态（和游戏逻辑无关）

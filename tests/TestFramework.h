@@ -41,7 +41,7 @@ struct Registrar {
     do {                                                                                  \
         if (!(expr)) {                                                                    \
             ++test::failures();                                                           \
-            std::cerr << "  FAILED " << __FILE__ << ":" << __LINE__ << "  " #expr "\n"; \
+            std::cerr << "  失败 " << __FILE__ << ":" << __LINE__ << "  " #expr "\n"; \
         }                                                                                 \
     } while (0)
 
@@ -53,5 +53,5 @@ struct Registrar {
         } catch (...) {                        \
             threw = true;                      \
         }                                      \
-        CHECK(threw && "expected exception"); \
+        CHECK(threw && "预期抛出异常"); \
     } while (0)

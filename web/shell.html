@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>方波 · Square Wave</title>
+  <title>方波</title>
   <style>
     html, body { margin: 0; height: 100%; background: #05070d; color: #8ea4ba;
       font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
@@ -19,10 +19,10 @@
 </head>
 <body>
 <main>
-  <h1>方波 · SQUARE WAVE</h1>
+  <h1>方波</h1>
   <canvas id="canvas" width="800" height="648" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
   <div id="status">加载中…</div>
-  <p><kbd>方向键</kbd>/<kbd>WASD</kbd> 移动　<kbd>空格</kbd> 扫描　<kbd>Q</kbd> 等待　<kbd>1</kbd>-<kbd>3</kbd> 装备插件　<kbd>H</kbd> 帮助<br>
+  <p><kbd>方向键</kbd>/<kbd>WASD</kbd> 移动　<kbd>空格</kbd> 扫描　<kbd>Q</kbd> 等待　<kbd>1</kbd>-<kbd>3</kbd> 装备插件　<kbd>O</kbd> 猎魔人放陷阱　<kbd>H</kbd> 帮助<br>
      如果按键没反应，先点击一下游戏画面。</p>
 </main>
 <script>
@@ -39,7 +39,7 @@
   }, false);
   var Module = {
     canvas: canvasEl,
-    setStatus: function (text) { statusEl.textContent = text ? '加载中… ' + text.replace(/^Downloading data\.\.\./, '') : ''; },
+    setStatus: function (text) { statusEl.textContent = text ? '加载中…' : ''; },
     print: function (text) { console.log(text); },
     printErr: function (text) { console.warn(text); }
   };

@@ -5,6 +5,8 @@
 
 #include <raylib.h>
 
+#include <string>
+
 // 画图的公共工具和配色。只有 src/core/ 直接使用 raylib。
 namespace square_wave::gfx {
 
@@ -24,9 +26,21 @@ inline constexpr Color kViolet{170, 120, 255, 255};
 inline constexpr Color kText{220, 236, 246, 255};
 inline constexpr Color kDim{105, 125, 148, 255};
 
+// raylib 的默认字体不包含中文字形。游戏启动时从 assets/fonts 加载中文字体，
+// 所有界面文字都通过下面的统一绘制函数输出。
+class FontContext {
+public:
+    explicit FontContext(const std::string& assetDir);
+    ~FontContext();
+    FontContext(const FontContext&) = delete;
+    FontContext& operator=(const FontContext&) = delete;
+};
+
 Color withAlpha(Color c, float alpha);
 Rectangle cellRect(Vec2i p);
 Vector2 cellCenter(Vec2i p);
+void drawText(const char* text, int x, int y, int size, Color color);
+int measureText(const char* text, int size);
 
 // 带光晕的方块（叠加混合）。intensity 0..1
 void glowRect(Rectangle r, Color color, float intensity);

@@ -25,7 +25,11 @@ inline constexpr int wallShiftChancePercent = 30;
 inline constexpr int collisionNoiseRadius = 3; // 撞墙噪声半径
 
 inline constexpr int hunterSearchTurns = 5;
-inline constexpr int hunterIdleMovePercent = 50;
+inline constexpr int hunterCalmMovePercent = 50;
+inline constexpr int hunterAngryTurn = 30;
+inline constexpr int hunterFuriousTurn = 90;
+inline constexpr int survivorSoloTurns = 3;
+inline constexpr int trapCapacity = 2;
 inline constexpr int wardenSightRange = 3;
 inline constexpr int wardenMoveInterval = 2;    // 守卫每 N 回合走一格
 inline constexpr int wardenCollisionStun = 3;   // 守卫撞到玩家后自己发呆的回合数

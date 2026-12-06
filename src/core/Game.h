@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/Audio.h"
+#include "core/Renderer.h"
 #include "core/SaveData.h"
 #include "core/Scene.h"
 
@@ -39,8 +40,9 @@ public:
 
 private:
     WindowContext window_; // 必须最先构造、最后析构
-    SoundBank sound_;
     std::string assetDir_;
+    gfx::FontContext font_;
+    SoundBank sound_;
     SaveData save_;
     std::unique_ptr<Scene> scene_;
     std::unique_ptr<Scene> pending_;
